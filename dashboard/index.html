@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Radar — every protocol without a token, valued from its own record</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Pre-Token Radar</h1>
+      <p class="sub">Every protocol whose record carries no token, ranked by the value its launch would carry</p>
+    </div>
+  </div>
+  <div class="meta">
+    <div><span class="k">snapshot</span><span class="v" id="asof">—</span></div>
+    <div><span class="k">model</span><span class="v">radar-2 · fitted on this snapshot, held out twice</span></div>
+    <div><span class="k">board</span><span class="v" id="boardmeta">—</span></div>
+  </div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="At a glance"></section>
+
+<section class="panel model" id="model">
+  <div class="panel-head">
+    <h2>The value model</h2>
+    <p>Fitted here, on the snapshot's own 128 protocols whose token trades, then scored on rows it never saw.</p>
+  </div>
+  <div class="formula" id="formula"></div>
+  <div class="tables">
+    <table class="ev" id="ev-value"><caption>What a token's launch has been worth · median miss in held-out tests</caption></table>
+    <table class="ev" id="ev-odds"><caption>Does the record carry a token · Brier score, held-out</caption></table>
+  </div>
+  <p class="note" id="modelnote"></p>
+</section>
+
+<section class="panel ledger" id="ledger">
+  <div class="panel-head">
+    <h2>Every protocol accounted for</h2>
+    <p>758 protocols in the snapshot, each in exactly one lane. The watchlist is the floor; the radar's early rows are the ones below it.</p>
+  </div>
+  <div class="bar" id="ledgerbar"></div>
+  <ul class="legend" id="ledgerlegend"></ul>
+</section>
+
+<section class="panel board" id="board">
+  <div class="panel-head">
+    <h2>The board</h2>
+    <p id="boardline">—</p>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Filter by name, category or chain…" aria-label="Filter rows">
+    <div class="chips" id="chips"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+  </div>
+  <div class="tablewrap" id="boardwrap">
+    <table class="board" id="boardtable">
+      <thead>
+        <tr>
+          <th class="num" data-sort="rank">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th class="num" data-sort="tvl_usd">TVL</th>
+          <th class="num" data-sort="change_7d">7d</th>
+          <th class="num" data-sort="age_days">No token for</th>
+          <th class="num" data-sort="multiple">× TVL</th>
+          <th class="num" data-sort="odds">Odds</th>
+          <th class="num" data-sort="implied_value_usd">Implied value</th>
+          <th class="plan">Farm</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="note" id="checksum"></p>
+</section>
+
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Protocol detail">
+  <div class="drawer-in" id="drawerbody"></div>
+</aside>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
