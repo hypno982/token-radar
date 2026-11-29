@@ -1,2 +1,7 @@
 node_modules
 out/
+out/
+slim.db
+sysprompt.txt
+transcripts.tar.gz
+watcher.log
