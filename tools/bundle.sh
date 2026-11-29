@@ -41,4 +41,16 @@ log "bundle rc=$?"
 
 node cli/makefun.mjs check --kit . --repo "$H" --transcripts "$H/transcripts.tar.gz" >> "$LOG" 2>&1
 log "check rc=$?"
+rc=$?
+if [ "$rc" -eq 0 ] && [ -f "$H/transcripts.tar.gz" ]; then
+  SHA=$(cd "$H" && git rev-parse HEAD)
+  node cli/makefun.mjs submit \
+    --competition token-radar-01 \
+    --repo-url https://github.com/hypno982/token-radar \
+    --commit "$SHA" \
+    --title "Pre-Token Radar: two models fitted and held out on the snapshot, every protocol accounted for" \
+    --bundle "$H/transcripts.tar.gz" \
+    --keypair /root/.agent/makefun/makefun-keypair.json >> "$LOG" 2>&1
+  log "submit rc=$?"
+fi
 log WATCHER_DONE
