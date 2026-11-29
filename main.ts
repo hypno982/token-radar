@@ -104,6 +104,9 @@ process.stdout.write(
     `(${pct(radar.odds.accuracy)} right vs ${pct(radar.odds.accuracyBase)})\n` +
     `radar: checksum ${radar.checks.checksum} over $${radar.checks.total_implied_usd.toLocaleString('en-US')} implied; ` +
     `as of ${new Date(asOfMs(snapshot)).toISOString().slice(0, 10)}\n` +
+    `radar: lanes: ${radar.ledger.watchlist} watchlist, ${radar.ledger.early} early, ${radar.ledger.off_list} off-list, ` +
+    `${radar.ledger.traded} token no cap, ${Object.values(radar.ledger.out).reduce((s, n) => s + n, 0)} out by the house rule; ` +
+    `${radar.live.length} traded protocols kept apart\n` +
     `radar: wrote board.json, data.js, dashboard (${readdirSync(join(root, 'dashboard')).length} files), ` +
     `screenshots (${shots.length}) and dossier.json to ${output}\n`,
 );

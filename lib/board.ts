@@ -59,6 +59,9 @@ export interface Ledger {
   watchlist: number;
   early: number;
   off_list: number;
+  /** protocols whose token trades with a usable market cap: the board shows the market's own multiple */
+  live_cap: number;
+  /** protocols whose record carries a token but no usable cap: nothing to price */
   traded: number;
   out: { exchange: number; bridge: number; staking: number; versioned: number; wrapped: number };
   ranked: number;
@@ -96,6 +99,7 @@ export function buildRadar(snapshot: Snapshot): { board: BoardRow[]; radar: Rada
     watchlist: snapshot.watchlist.length,
     early: 0,
     off_list: 0,
+    live_cap: 0,
     traded: 0,
     out: { exchange: 0, bridge: 0, staking: 0, versioned: 0, wrapped: 0 },
     ranked: 0,
@@ -106,8 +110,9 @@ export function buildRadar(snapshot: Snapshot): { board: BoardRow[]; radar: Rada
 
   for (const p of snapshot.protocols) {
     const cap = num(p.mcap_usd, 0);
-    if (recordsToken(p) && (cap > 0 || p.gecko_id !== null)) {
+    if (recordsToken(p)) {
       if (cap > 0 && p.tvl_usd > 0) {
+        ledger.live_cap += 1;
         live.push({
           slug: p.slug,
           name: p.name,

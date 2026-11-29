@@ -108,8 +108,9 @@
   var lanes = [
     { k: 'Watchlist, ranked', n: L.watchlist, c: '#4ade9b' },
     { k: 'Early, below the floor', n: L.early, c: '#22c58b' },
-    { k: 'Off-list, token trades', n: L.off_list, c: '#7dd3fc' },
-    { k: 'Token recorded, no cap', n: L.traded, c: '#5b8db8' },
+    { k: 'Off-list, above the floor', n: L.off_list, c: '#7dd3fc' },
+    { k: 'Token trades, priced by the market', n: L.live_cap, c: '#38bdf8' },
+    { k: 'Token recorded, no usable cap', n: L.traded, c: '#5b8db8' },
     { k: 'Out: exchange / bridge / staking', n: L.out.exchange + L.out.bridge + L.out.staking, c: '#a78bfa' },
     { k: 'Out: versioned / wrapped', n: L.out.versioned + L.out.wrapped, c: '#f0a05b' }
   ];
