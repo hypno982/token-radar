@@ -75,7 +75,8 @@
   // ------------------------------------------------------------------ model panel
 
   $('formula').innerHTML =
-    'implied value = <i>TVL</i> <b>×</b> ' + x(Math.pow(10, m.atReference)) + ' <b>×</b> (TVL / $100M)<sup>' + m.slope.toFixed(2) + '</sup> <b>×</b> (0.35 + 0.65 <b>×</b> odds)';
+    'implied value = <i>TVL</i> <b>×</b> ' + Math.pow(10, m.atReference).toFixed(3) + ' <b>×</b> (<i>TVL</i> / $100M)<sup>' + m.slope.toFixed(2) + '</sup> <b>×</b> (0.35 + 0.65 <b>×</b> <i>odds</i>)' +
+    '<br>odds = logistic(' + o.intercept.toFixed(2) + ' + ' + o.logSize.toFixed(2) + ' <b>·</b> size + ' + o.ageYears.toFixed(2) + ' <b>·</b> age in years + ' + o.growth.toFixed(2) + ' <b>·</b> 7d growth)';
 
   function evTable(el, head, rows) {
     var html = '<thead><tr><th>' + head[0] + '</th><th class="num">' + head[1] + '</th><th class="num">' + head[2] + '</th></tr></thead><tbody>';
