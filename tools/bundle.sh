@@ -40,8 +40,8 @@ node cli/makefun.mjs bundle \
 log "bundle rc=$?"
 
 node cli/makefun.mjs check --kit . --repo "$H" --transcripts "$H/transcripts.tar.gz" >> "$LOG" 2>&1
-log "check rc=$?"
 rc=$?
+log "check rc=$rc"
 if [ "$rc" -eq 0 ] && [ -f "$H/transcripts.tar.gz" ]; then
   SHA=$(cd "$H" && git rev-parse HEAD)
   node cli/makefun.mjs submit \
